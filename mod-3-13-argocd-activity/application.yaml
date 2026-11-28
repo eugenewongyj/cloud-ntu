@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: eugene-app
+spec:
+  project: default
+  source:
+    repoURL: "https://github.com/eugenewongyj/cloud-ntu"
+    targetRevision: main
+    path: mod-3-13-argocd-activity/manifest
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: eugene-ns
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true
+    automated:
+      prune: true
+      selfHeal: true
